@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>"
+    />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=no"
+    />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2D Futbol Oyunu - WebGL</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="anaMenu">
+      <h1>⚽ 2D Futbol Oyunu ⚽</h1>
+      <button id="vsAiButon">Yapay Zeka'ya Karşı Oyna</button>
+      <button id="vsPlayerButon">2 Oyuncu Modu</button>
+      <div id="zorlukSecimi" class="hidden">
+        <h3>Zorluk Seçin:</h3>
+        <button class="zorluk-buton" data-zorluk="kolay">Kolay</button>
+        <button class="zorluk-buton" data-zorluk="orta">Orta</button>
+        <button class="zorluk-buton" data-zorluk="zor">Zor</button>
+      </div>
+    </div>
+
+    <div id="skorTablo" class="hidden">
+      <div class="oyuncu-skor">
+        <span class="oyuncu-isim">Oyuncu 1 (W/S)</span>
+        <span id="skor1">0</span>
+      </div>
+      <div class="oyuncu-skor">
+        <span class="oyuncu-isim">Yapay Zeka</span>
+        <span id="skor2">0</span>
+      </div>
+    </div>
+
+    <canvas id="oyunAlani" width="800" height="400" class="hidden"></canvas>
+
+    <div id="kontrolBilgi" class="hidden">
+      Oyuncu 1: W (Yukarı) / S (Aşağı) |
+      <span id="kontrolOyuncu2" class="hidden"
+        >Oyuncu 2: ↑ (Yukarı) / ↓ (Aşağı)</span
+      >
+      | P (Durakla/Devam) | R (Yeniden Başlat) | M (Ana Menü)
+    </div>
+
+    <button id="ayarlarButon">⚙️</button>
+    <!-- Sadece ikon, küçük -->
+
+    <div id="oyunMesaji" class="hidden">
+      <div id="kazananMesaji"></div>
+      <div id="yenidenBaslatMesaji"></div>
+    </div>
+
+    <div id="geriSayim" class="hidden"></div>
+
+    <div id="ayarPanel" class="hidden">
+      <div id="ayarIcerik">
+        <h3>🎛️ Oyun Ayarları</h3>
+        <label>
+          <input type="checkbox" id="sesAcik" checked /> Ses Etkileri Açık
+        </label>
+        <label>
+          Top İz Uzunluğu:
+          <input type="range" id="izUzunlugu" min="0" max="50" value="12" />
+        </label>
+        <label>
+          Hedef FPS:
+          <input type="number" id="hedefFps" min="30" max="120" value="60" />
+        </label>
+        <label>
+          Tema:
+          <select id="temaSec">
+            <option value="classic">Klasik</option>
+            <option value="night">Gece</option>
+            <option value="neon">Neon</option>
+          </select>
+        </label>
+        <br /><br />
+        <button id="ayarKaydet">💾 Kaydet</button>
+        <button id="ayarKapat">❌ Kapat</button>
+      </div>
+    </div>
+
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
